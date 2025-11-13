@@ -1,0 +1,38 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection - only owner can read/write
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // User-specific subcollections are only accessible by the owner.
+      match /sessions/{sessionId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+        match /messages/{messageId} {
+          allow read, write: if request.auth != null && request.auth.uid == userId;
+        }
+      }
+      
+      match /goals/{goalId} {
+        allow read, write, delete: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Business profiles - user can read/write own doc
+    match /businessProfiles/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+      
+      // Allow user to create feedback for their own profile
+      match /feedback/{feedbackId} {
+        allow create: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    // Admin-only writes (if you need a server process to write global data)
+    match /admin/{doc=**} {
+      allow read: if false;
+      allow write: if request.auth.token.admin == true;
+    }
+  }
+}

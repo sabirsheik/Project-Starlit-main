@@ -1,0 +1,38 @@
+[
+  {
+    "id": "testimonial-1",
+    "description": "Avatar for testimonial 1",
+    "imageUrl": "https://images.unsplash.com/photo-1619895862022-09114b41f16f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwcm9maWxlJTIwcGljdHVyZXxlbnwwfHx8fDE3NjI2MzgyNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "profile picture"
+  },
+  {
+    "id": "testimonial-2",
+    "description": "Avatar for testimonial 2",
+    "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cHJvZmlsZSUyMHBpY3R1cmV8ZW58MHx8fHwxNzYyNjM4Mjc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "profile picture"
+  },
+  {
+    "id": "testimonial-3",
+    "description": "Avatar for testimonial 3",
+    "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwcm9maWxlJTIwcGljdHVyZXxlbnwwfHx8fDE3NjI2MzgyNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "profile picture"
+  },
+  {
+    "id": "feature-chat",
+    "description": "Feature image for AI coaching chat",
+    "imageUrl": "https://images.unsplash.com/photo-1694878981964-c9d8f1ffc19d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjaGF0JTIwaW50ZXJmYWNlfGVufDB8fHx8MTc2MjU3NjY0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "chat interface"
+  },
+  {
+    "id": "feature-goals",
+    "description": "Feature image for goal tracking",
+    "imageUrl": "https://images.unsplash.com/photo-1748439435495-722cc1728b7e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXNoYm9hcmQlMjBjaGFydHxlbnwwfHx8fDE3NjI2NTMwMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "dashboard chart"
+  },
+  {
+    "id": "feature-sessions",
+    "description": "Feature image for session history",
+    "imageUrl": "https://images.unsplash.com/photo-1618037110511-ed4f75c27560?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxub3RlYm9vayUyMGNhbGVuZGFyfGVufDB8fHx8MTc2MjY3NTY3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+    "imageHint": "notebook calendar"
+  }
+]

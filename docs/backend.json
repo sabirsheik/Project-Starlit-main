@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "type": "object",
+      "description": "Represents a user of the Coaching AI Companion app.",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the User entity." },
+        "displayName": { "type": "string", "description": "User's display name." },
+        "email": { "type": "string", "description": "User's email address.", "format": "email" },
+        "photoURL": { "type": "string", "description": "URL of the user's profile photo.", "format": "uri" },
+        "bio": { "type": "string", "description": "User's biography or short description." }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Session": {
+      "title": "Session",
+      "type": "object",
+      "description": "Represents a coaching session between the user and the AI.",
+      "properties": {
+        "userId": { "type": "string", "description": "Reference to User." },
+        "startTime": { "type": "string", "description": "Timestamp indicating the start time of the session.", "format": "date-time" },
+        "summary": { "type": "string", "description": "An AI-generated summary of the session." },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "text": { "type": "string" },
+              "role": { "type": "string", "enum": ["user", "assistant"] },
+              "timestamp": { "type": "string", "format": "date-time" },
+              "feedback": { "type": "number", "enum": [1, -1] }
+            },
+            "required": ["id", "text", "role", "timestamp"]
+          }
+        }
+      },
+      "required": ["userId", "startTime"]
+    },
+    "Goal": {
+      "title": "Goal",
+      "type": "object",
+      "description": "Represents a goal set by the user.",
+      "properties": {
+        "userId": { "type": "string", "description": "Reference to User." },
+        "title": { "type": "string", "description": "Title of the goal." },
+        "description": { "type": "string", "description": "Description of the goal." },
+        "targetDate": { "type": "string", "description": "Target date for achieving the goal.", "format": "date-time" },
+        "progress": { "type": "number", "description": "Percentage of the goal that is complete." }
+      },
+      "required": ["userId", "title", "targetDate"]
+    },
+    "BusinessProfile": {
+      "title": "Business Profile",
+      "type": "object",
+      "description": "Stores the user's business details.",
+      "properties": {
+        "businessName": { "type": "string" },
+        "website": { "type": "string", "format": "uri" },
+        "competitors": { "type": "string" },
+        "industry": { "type": "string" },
+        "targetAudience": { "type": "string" },
+        "coreOffer": { "type": "string" },
+        "businessGoals": { "type": "string" },
+        "mainChallenges": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["businessName", "industry", "targetAudience", "coreOffer", "description"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com", "password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores public-facing user profile information."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/Session" },
+      "description": "Stores individual coaching sessions for a user."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/Goal" },
+      "description": "Stores user-defined goals."
+    },
+    "/businessProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/BusinessProfile" },
+      "description": "Stores the detailed business profile for a user."
+    }
+  }
+}
